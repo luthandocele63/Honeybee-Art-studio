@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HoneyBee Art Studio</title>
+
+  <style>
+*{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+      color:#333;
+      line-height:1.6;
+    }
+
+    header{
+      background:#111;
+      color:white;
+      padding:20px 0;
+      text-align:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin:0 15px;
+      font-weight:bold;
+    }
+
+    nav a:hover{
+      color:#f0c040;
+    }
+
+    .hero{
+      height:90vh;
+      background:url('intro_pic.jpg') center/cover no-repeat;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+    }
+
+    .hero-content{
+      background:rgba(0,0,0,0.6);
+      padding:40px;
+      border-radius:10px;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      margin-bottom:15px;
+    }
+
+    .hero p{
+      font-size:1.3rem;
+    }
+
+    section{
+      padding:60px 10%;
+    }
+
+    h2{
+      text-align:center;
+      margin-bottom:40px;
+      font-size:2.5rem;
+      color:#222;
+    }
+
+.artist-bio{
+    background:#fff;
+    padding:60px 10%;
+}
+
+.bio-container{
+    display:flex;
+    align-items:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.artist-photo{
+    width:300px;
+    max-width:100%;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+.bio-text{
+    flex:1;
+}
+
+.bio-text h3{
+    margin-bottom:15px;
+    font-size:2rem;
+}
+
+.bio-text p{
+    margin-bottom:15px;
+    line-height:1.8;
+}
+
+@media(max-width:768px){
+    .bio-container{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+
+body{
+    font-family:Arial, sans-serif;
+    margin:20px;
+}
+
+.slider-row{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.slider-container{
+    width:450px;
+    text-align:center;
+}
+
+.slider{
+    position:relative;
+}
+
+.slider img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.slider button{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,0.7);
+    color:white;
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+    border-radius:50%;
+}
+
+.prev{ left:10px; }
+.next{ right:10px; }
+
+.caption{
+    text-align:center;
+    margin-top:10px;
+    font-weight:bold;
+	
+}
+
+.about{
+      background:white;
+      border-radius:10px;
+      padding:40px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    footer{
+      background:#111;
+      color:white;
+      text-align:center;
+      padding:20px;
+      margin-top:40px;
+    }
+
+    @media(max-width:768px){
+      .hero h1{
+        font-size:2rem;
+      }
+
+      nav{
+        display:flex;
+        flex-direction:column;
+      }
+
+      nav a{
+        margin:10px 0;
+      }
+}
+
+.contact-bar {
+  background: #0f172a;
+  padding: 40px 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.contact-form {
+  max-width: 800px;
+  margin: 0 auto;
+  color: #fff;
+}
+
+.contact-form h3 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 15px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #3b82f6;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  margin-bottom: 16px;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 14px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.contact-form button:hover {
+  background: #2563eb;
+}
+
+/* Mobile: stack name/email fields */
+@media (max-width: 640px) {
+  .form-row {
+    flex-direction: column;
+  }
+  
+}
+  </style>
+
+</head>
+
+<body>
+  
+<header>
+    <h1>Frances Reynolds @Honeybee Art Studio</h1>
+    <nav>
+     <a href="#home">Home</a>
+     <a href="#gallery">Gallery</a>
+     <a href="#about">About</a>
+     <a href="#contact-box">Contact</a>
+    </nav>
+  </header>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+      <h1>Discover Beautiful Art</h1>
+      <p>Experience creativity, emotion, and imagination.</p>
+    </div>
+	
+  </section>
+  
+  <section id="artist-bio" class="artist-bio">
+
+  <h2> Artist Bio</h2>
+
+  <div class="bio-container">
+
+    <div class="bio-text">
+      <h3>Frances Reynolds</h3>
+
+      <p>
+        I am an artist, author, illustrator, poet and teacher.
+        After teaching for 28 years I resigned in order to write children's books.
+        I also took the time to pick up my brushes again and get back to painting.
+      </p>
+
+      <p>
+        I live in Umkomaas, KZN, with my husband and two 3-legged rescue cats.
+        I'm passionate about the environment, animals, and the sea.
+        I also love cycling and ponit-and-shoot photography.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+  <section id="gallery">
+   
+   <h2> Featured Artwork </h2>
+
+<div class="slider-row">
+
+    <!-- Slider 1 -->
+    <div class="slider-container">
+        <h2>Landscape</h2>
+
+        <div class="slider">
+           
+            <img id="img1" src="landscape_1.jpeg">
+			
+            <button class="prev" onclick="slide1(-1)">❮</button>
+            <button class="next" onclick="slide1(1)">❯</button>
+    
+        </div>
+
+        <p class="caption" id="cap1">
+		Drakensburg 1 <br>
+		Oil on stretched canvas <br>
+		30 x 21 cm<br>
+		R750
+		</p>
+		
+    </div>
+
+    <!-- Slider 2 -->
+    <div class="slider-container">
+        <h2>Gallery</h2>
+
+        <div class="slider">
+		
+           <img id="img2" src="landscape_6.jpeg">
+		
+            <button class="prev" onclick="slide2(-1)">❮</button>
+            <button class="next" onclick="slide2(1)">❯</button>
+        </div>
+
+        <p class="caption" id="cap2">
+		Drakensburg 6<br>
+		Oil on stretched canvas <br> 
+		30 x 21 cm<br> 
+		R750
+		</p>
+    </div>
+
+   <!-- Slider 3 -->
+    <div class="slider-container">
+        <h2>Seascape</h2>
+
+        <div class="slider">
+		
+           <img id="img3" src="Seascape_1.jpeg">
+		
+            <button class="prev" onclick="slide3(-1)">❮</button>
+            <button class="next" onclick="slide3(1)">❯</button>
+        </div>
+
+        <p class="caption" id="cap3">
+		Take me to the ocean<br>
+		Widenham Beach series #3<br>
+		42 x 30 cm<br>
+		R1200
+		</p>
+    </div>
+
+<!-- Slider 4 -->
+    <div class="slider-container">
+        <h2>Gallery</h2>
+
+        <div class="slider">
+		
+           <img id="img4" src="Seascape_2.jpeg">
+		
+            <button class="prev" onclick="slide4(-1)">❮</button>
+            <button class="next" onclick="slide4(1)">❯</button>
+        </div>
+
+        <p class="caption" id="cap4">
+		Take me to the ocean<br>
+		Widenham Beach series #3<br>
+		42 x 30 cm<br>
+		R1200
+		</p>
+    </div>
+	
+<!-- Slider 5 -->
+    <div class="slider-container">
+        <h2>Flowers</h2>
+
+        <div class="slider">
+		
+           <img id="img5" src="flowers_1.jpeg">
+		
+            <button class="prev" onclick="slide5(-1)">❮</button>
+            <button class="next" onclick="slide5(1)">❯</button>
+        </div>
+
+        <p class="caption" id="cap5">
+		A splash of sunflowers<br>
+		Acrylics on stretched canvas<br>
+		40 x 30 cm<br>
+		R900
+		</p>
+    </div>
+	
+<!-- Slider 6 -->
+    <div class="slider-container">
+        <h2>Gallery</h2>
+
+        <div class="slider">
+		
+           <img id="img6" src="flowers_7.jpeg">
+		
+            <button class="prev" onclick="slide6(-1)">❮</button>
+            <button class="next" onclick="slide6(1)">❯</button>
+        </div>
+
+        <p class="caption" id="cap6">
+		Heart of a rose<br>
+		Oil on stretched canvas<br>
+		60 x 60 cm<br>
+		R1800
+		</p>
+    </div>
+	
+<!-- Slider 7 -->
+    <div class="slider-container">
+        <h2>People</h2>
+
+        <div class="slider">
+		
+           <img id="img7" src="People_1.jpeg">
+		
+            <button class="prev" onclick="slide7(-1)">❮</button>
+            <button class="next" onclick="slide7(1)">❯</button>
+        </div>
+
+        <p class="caption" id="cap7">
+		The Makoti<br>
+		Mixed media<br>
+		60 x 42 cm<br>
+		R3000
+		</p>
+    </div>
+	
+	<!-- Slider 8 -->
+    <div class="slider-container">
+        <h2>Birds and Animals</h2>
+
+        <div class="slider">
+		
+           <img id="img8" src="Birds_and_animals_1.jpeg">
+		
+            <button class="prev" onclick="slide8(-1)">❮</button>
+            <button class="next" onclick="slide8(1)">❯</button>
+        </div>
+
+        <p class="caption" id="cap8">
+		Beach cow, Eastern Cape<br>
+		Oil on canvas board<br>
+		Framed<br>
+		58,5 x 48,5 cm<br>
+		R1400
+		</p>
+    </div>
+
+</div>
+
+<script>
+const pics1 = ["landscape_1.jpeg","landscape_2.jpeg","landscape_3.jpeg","landscape_4.jpeg","landscape_5.jpeg"];
+const caps1 = ["Drakensburg 1<br> Oil on stretched canvas<br> 30 x 21 cm<br> R750","Drakensburg 2<br> Oil on stretched canvas<br> 30 x 21 cm<br> R750",
+"Drakensburg 3<br> Oil on stretched canvas<br> 30 x 21 cm<br> R750","Drakensburg 4<br> Oil on stretched canvas<br> 30 x 21 cm<br> R750",
+"Drakensburg 5<br> Oil on stretched canvas<br> 30 x 21 cm<br> R750"];
+let i1 = 0;
+
+function slide1(n){
+    i1 = (i1 + n + pics1.length) % pics1.length;
+    document.getElementById("img1").src = pics1[i1];
+    document.getElementById("cap1").innerHTML = caps1[i1];
+}
+
+const pics2 = ["landscape_6.jpeg","landscape_7.jpeg","landscape_8.jpeg","landscape_9.jpeg","landscape_10.jpeg","landscape_11.jpeg"];
+const caps2 = ["Drakensburg 6<br> Oil on stretched canvas<br> 30 x 21 cm<br> R750","Drakensburg 7<br> Oil on stretched canvas<br> 30 x 21 cm<br> R750",
+"Drakensburg 8<br> Oil on stretched canvas<br> 30 x 21 cm<br> R750","Drakensburg 9<br> Oil on stretched canvas<br> 30 x 21 cm<br> R750",
+"Drakensburg 10<br> Oil on stretched canvas<br> 30 x 21 cm<br> R750","Drakensburg 11<br> Oil on stretched canvas<br> 30 x 21 cm<br> R750"];
+let i2 = 0;
+
+function slide2(n){
+    i2 = (i2 + n + pics2.length) % pics2.length;
+    document.getElementById("img2").src = pics2[i2];
+    document.getElementById("cap2").innerHTML = caps2[i2];
+}
+
+const pics3 = ["Seascape_1.jpeg","Seascape_2.jpeg","Seascape_3.jpeg","Seascape_4.jpeg","Seascape_5.jpeg","Seascape_6.jpeg","Seascape_14.jpeg","Seascape_15.jpeg"];
+const caps3 = ["Take me to the ocean<br>Widenham Beach series #3<br>42 x 30 cm<br>R1200",
+"Dive right in<br>Granny's pool @ Umkomaas Beach<br>Oil on stretched canvas<br>42 x 30 cm<br>R1200",
+"Beautiful Day<br>Umkomaas Beach<br>Oil on stretched canvas<br>42 x 30 cm<br>R1200","Soak up the sun<br>Oil on stretched canvas<br>60 x 42 cm<br>R1600",
+"Summer Sundays<br>Oil on stretched canvas<br>60 x 42 cm<br>R1600","Beach Boys<br>Oil on stretched canvas<br>60 x 42 cm<br>R1600","Waves. Widenham Beach<br>Oil on stretched canvas<br>84 x 60 cm<br>R2500",
+"It's a beautiful life<br>Oil on stretched canvas<br>84 x 60 cm<br>R2500"];
+let i3 = 0;
+
+function slide3(n){
+    i3 = (i3 + n + pics3.length) % pics3.length;
+    document.getElementById("img3").src = pics3[i3];
+    document.getElementById("cap3").innerHTML = caps3[i3];
+}
+
+const pics4 = ["Seascape_7.jpeg","Seascape_8.jpeg","Seascape_9.jpeg","Seascape_10.jpeg","Seascape_11.jpeg","Seascape_12.jpeg","Seascape_13.jpeg"];
+const caps4 = ["Having a good time<br>Oil on stretched canvas<br>60 x 42 cm<br>R1600",
+"Sunrise surfer<br>Clansthal Beach<br>Oil on stretched canvas<br>60 x 42 cm<br>R1600","Up and over<br>Oil on stretched canvas<br>60 x 42 cm<br>R1600",
+"Facing your fears<br>Oil on stretched canvas<br>60 x 42 cm<br>R1600","Momma's got your back<br>Oil on stretched canvas<br>60 x 42 cm<br>R1600",
+"Sea sisters<br>Oil on stretched canvas<br>60 x 42 cm<br>R1600","Blue goggles<br>Oil on stretched canvas<br>60 x 42 cm<br>R1600"];
+let i4 = 0;
+
+function slide4(n){
+    i4 = (i4 + n + pics4.length) % pics4.length;
+    document.getElementById("img4").src = pics4[i4];
+    document.getElementById("cap4").innerHTML = caps4[i4];
+}
+
+const pics5 = ["flowers_1.jpeg","flowers_2.jpeg","flowers_3.jpeg","flowers_4.jpeg","flowers_5.jpeg","flowers_6.jpeg"];
+const caps5 = ["A splash of sunflowers<br>Acrylics on stretched canvas<br>40 x 30 cm<br>R900",
+"Strelitzia symphony<br>Oil on stretched canvas<br>60 x 42 cm<br>R1600",
+"Sunflower 3<br>Oil on stretched canvas<br>42 x 30 cm<br>R1200","Water lily reflected<br>Oil on stretched canvas<br>60 x 60 cm<br>R1800",
+"Sunlit rose<br>Oil on stretched canvas<br>60 x 60 cm<br>R1800","Water lily<br>Oil on stretched canvas<br>60 x 60 cm<br>R1800"];
+let i5 = 0;
+
+function slide5(n){
+    i5 = (i5 + n + pics5.length) % pics5.length;
+    document.getElementById("img5").src = pics5[i5];
+    document.getElementById("cap5").innerHTML = caps5[i5];
+}
+
+const pics6 = ["flowers_7.jpeg","flowers_8.jpeg","flowers_9.jpeg","flowers_10.jpeg","flowers_11.jpeg","flowers_12.jpeg"];
+const caps6 = ["Heart of a rose<br>Oil on stretched canvas<br>60 x 60 cm<br>R1800",
+"Pink protea<br>Oil on stretched canvas<br>40 x 40 cm<br>R900","Pink and white<br>Oil on boxed canvas<br>40 x 30 cm<br>R750",
+"Sun-dappled protea<br>Oil on stretched canvas<br>40 x 40 cm<br>R900","Sunflower 1<br>Acrylics on stretched canvas<br>30 x 20 cm<br>R750",
+"Sunflower 2<br>Acrylics on stretched canvas<br>30 x 20 cm<br>R750"];
+let i6 = 0;
+
+function slide6(n){
+    i6 = (i6 + n + pics6.length) % pics6.length;
+    document.getElementById("img6").src = pics6[i6];
+    document.getElementById("cap6").innerHTML = caps6[i6];
+}
+
+const pics7 = ["People_1.jpeg","People_2.jpeg","People_3.jpeg","People_4.jpeg"];
+const caps7 = ["The Makoti<br>Mixed media<br>60 x 42 cm<br>R3000",
+"Lady in blue<br>Oil on stretched canvas<br>40 x 30 cm<br>R900","Esmerelda from Mozambique<br>Oil on boxed canvas<br>46 x 36 cm<br>R1100",
+"Women's work is never done<br>Acrylics on canvas board<br>48 x 37 cm<br>R950"];
+let i7 = 0;
+
+function slide7(n){
+    i7 = (i7 + n + pics7.length) % pics7.length;
+    document.getElementById("img7").src = pics7[i7];
+    document.getElementById("cap7").innerHTML = caps7[i7];
+}
+
+const pics8 = ["Birds_and_animals_1.jpeg","Birds_and_animals_2.jpeg"];
+const caps8 = ["Beach cow, Eastern Cape<br>Oil on canvas board<br>Framed<br>58,5 x 48,5 cm<br>R1400",
+"The Boss<br>Acrylic on board<br>Framed<br>58,5 x 48,5 cm<br>R1400"];
+let i8 = 0;
+
+function slide8(n){
+    i8 = (i8 + n + pics8.length) % pics8.length;
+    document.getElementById("img8").src = pics8[i8];
+    document.getElementById("cap8").innerHTML = caps8[i8];
+}
+
+</script>
+	
+<section id="about">
+
+    <h2>About Us</h2>
+	
+<div style="display:flex; align-items:center;">
+    
+    <p font="italics">
+	Welcome to HoneyBeeArtStudio — a place where creativity meets inspiration.
+        We showcase modern, abstract, and classic artwork from the talented artist, Frances Reynolds.
+        Our mission is to connect people with meaningful artistic experiences.<br>
+		<br>
+		<br>
+         -I believe that art should be relateable to the viewer. I hope my paintings evoke a sense of happinessor a feeling of familiarity.
+		   I particulary love painting seascapes and people at the beach because everyone at the beach is just enjoying what nature has to offer.
+		   Everyone is living in the moment and loving it. -Frances Reynolds
+		  
+    </p>
+	
+	<img src="about_pic.jpg" alt="Picture" width="450" height="400">
+	   
+</div>
+    
+  </section>
+
+<!-- Contact Us Bar -->
+<section class="contact-bar" id="contact-box">
+
+  <form class="contact-form" action="/send-message" method="POST">
+    
+	<h3>Contact Us</h3>
+    
+    <div class="form-row">
+      <input type="text" name="name" placeholder="Your Name" required autocomplete="name">
+      <input type="email" name="email" placeholder="Your Email" required autocomplete="email">
+    </div>
+    
+    <textarea name="message" placeholder="Your Message" rows="3" required></textarea>
+    
+    <button type="submit"> Send Message </button>
+  </form>
+  
+</section>	
+     
+  
+  <footer>
+    <p>© 2026 HoneyBeeArtStudio | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
